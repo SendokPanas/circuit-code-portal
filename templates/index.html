@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="mb-8">
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+        Blog
+    </h1>
+    <p class="text-slate-600 text-sm sm:text-base">
+        Berita, artikel, opini bahkan catatan harian kalian.
+    </p>
+</section>
+
+<section class="mb-8 space-y-4">
+    <form method="get" action="/" class="flex gap-2">
+        {% if selected_category %}
+        <input type="hidden" name="category" value="{{ selected_category }}">
+        {% endif %}
+        <input
+            type="text"
+            name="q"
+            value="{{ search_query }}"
+            placeholder="Cari judul atau topik artikel..."
+            class="w-full px-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 bg-white"
+        >
+        <button type="submit" class="px-5 py-2 bg-slate-900 text-white text-sm font-medium rounded-lg hover:bg-slate-800 transition">
+            Cari
+        </button>
+    </form>
+
+    <div class="flex flex-wrap gap-2 text-xs font-medium">
+        <a href="/" class="px-3 py-1.5 rounded-full border transition {{ 'bg-sky-600 text-white border-sky-600' if not selected_category else 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100' }}">
+            Semua
+        </a>
+        {% for cat in categories %}
+        <a href="/?category={{ cat }}" class="px-3 py-1.5 rounded-full border transition {{ 'bg-sky-600 text-white border-sky-600' if selected_category == cat else 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100' }}">
+            {{ cat }}
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if posts %}
+<div class="grid gap-6 md:grid-cols-2">
+    {% for post in posts %}
+    <article class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+                <span class="bg-sky-50 text-sky-700 font-semibold px-2.5 py-0.5 rounded">
+                    {{ post.category }}
+                </span>
+                <span>{{ post.reading_time }} menit baca</span>
+            </div>
+            <h2 class="text-lg font-bold text-slate-900 mb-2 leading-snug">
+                <a href="/posts/{{ post.slug }}" class="hover:text-sky-600 transition">
+                    {{ post.title }}
+                </a>
+            </h2>
+            <p class="text-slate-600 text-sm mb-4 line-clamp-3">
+                {{ post.summary }}
+            </p>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>{{ post.author_name }}</span>
+            <span>{{ post.created_at.strftime('%d %b %Y') }}</span>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-500 text-sm">
+    Tidak ada artikel yang cocok dengan pencarianmu.
+</div>
+{% endif %}
+{% endblock %}

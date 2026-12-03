@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Circuit & Code{% endblock %}
+
+{% block content %}
+<article class="max-w-3xl mx-auto bg-white border border-slate-200 rounded-xl p-6 sm:p-10 shadow-sm">
+    <a href="/" class="inline-block text-xs font-medium text-sky-600 hover:underline mb-6">
+        &larr; Kembali ke semua artikel
+    </a>
+
+    <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 mb-3">
+        <span class="bg-sky-50 text-sky-700 font-semibold px-2.5 py-0.5 rounded">
+            {{ post.category }}
+        </span>
+        <span>{{ post.created_at.strftime('%d %B %Y') }}</span>
+        <span>&bull;</span>
+        <span>{{ post.reading_time }} menit baca</span>
+    </div>
+
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight mb-4">
+        {{ post.title }}
+    </h1>
+
+    <p class="text-sm text-slate-500 pb-6 mb-6 border-b border-slate-200">
+        Ditulis oleh <strong class="text-slate-700">{{ post.author.username }}</strong>
+    </p>
+
+    <div class="text-slate-700 leading-relaxed text-sm sm:text-base [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_h2]:mt-6 [&_h2]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-slate-900 [&_h3]:mt-5 [&_h3]:mb-2 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-4 [&_li]:mb-1 [&_pre]:bg-slate-900 [&_pre]:text-slate-100 [&_pre]:p-4 [&_pre]:rounded-lg [&_pre]:overflow-x-auto [&_pre]:my-4 [&_code]:font-mono [&_code]:text-xs [&_table]:w-full [&_table]:border-collapse [&_table]:my-4 [&_th]:border [&_th]:border-slate-300 [&_th]:p-2 [&_th]:bg-slate-100 [&_th]:text-left [&_td]:border [&_td]:border-slate-300 [&_td]:p-2">
+        {{ content_html | safe }}
+    </div>
+</article>
+{% endblock %}

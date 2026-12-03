@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Circuit & Code Blog{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+    <nav class="bg-slate-900 text-white shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="/" class="font-bold text-lg tracking-tight text-sky-400">
+                <img src="/static/logo.png" alt="Logo" class="h-10 w-auto object-contain">
+            </a>
+            <div class="flex items-center gap-4 text-sm">
+                <a href="/" class="hover:text-sky-300 transition">Beranda</a>
+                {% if request.session.get("user_id") %}
+                <a href="/dashboard" class="bg-sky-600 hover:bg-sky-500 px-3 py-1.5 rounded-md font-medium transition">
+                    Dashboard ({{ request.session.get("username") }})
+                </a>
+                <a href="/logout" class="text-slate-300 hover:text-white transition">Logout</a>
+                {% else %}
+                <a href="/login" class="hover:text-sky-300 transition">Login</a>
+                <a href="/register" class="bg-sky-600 hover:bg-sky-500 px-3 py-1.5 rounded-md font-medium transition">
+                    Daftar
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 mt-12">
+        <div class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
+            &copy; Filody Rabbani Kurnaedi &mdash; Multi-User Blog Platform
+        </div>
+    </footer>
+</body>
+</html>
